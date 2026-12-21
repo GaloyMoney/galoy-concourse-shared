@@ -467,8 +467,8 @@ source:
 #! broken with an EVP_MD_CTX_new crypto mismatch, so GCS access uses the
 #! google/cloud-sdk image). First run finds no corpus and fuzzes from scratch.
 #!
-#! A repo must provide `nix run .#fuzz` and include `fuzz_job()` plus the
-#! fuzz-time and Zenduty resources/types below. Credentials:
+#! A repo adopts fuzzing by providing `nix run .#fuzz` and including
+#! `fuzz_job()` plus the fuzz-time + zenduty resources/types below. Credentials:
 #! reuses the shared `staging-gcp-creds` (same as bundled_deps_resource); swap
 #! for a dedicated fuzz credential in the job if that isn't available.
 
@@ -487,8 +487,7 @@ source:
 #@ def zenduty_notification_hook():
 put: zenduty-notification
 params:
-  #! Zenduty creates incidents for critical alerts and sets urgency on the integration.
-  alert_type: critical
+  alert_type: non-critical
 #@ end
 
 #@ def zenduty_notification_resource():
