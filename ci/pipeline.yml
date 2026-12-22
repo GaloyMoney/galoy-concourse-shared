@@ -20,6 +20,17 @@ source:
 #@   return repo_name + "-repo"
 #@ end
 
+#! Short-lived Google identity for backup-org-to-gcp, instead of a
+#! service-account key. See shared/ci/tasks/gcp-wif-login.sh.
+var_sources:
+- name: concourse-gcp-wif
+  type: idtoken
+  config:
+    audience:
+    - https://ci.galoy.io/gcp-wif
+    subject_scope: job
+    expires_in: 1h
+
 groups:
 - name: bump-shared-files
   jobs:
@@ -129,7 +140,8 @@ jobs:
       inputs:
       - name: pipeline-tasks
       params:
-        GOOGLE_CREDENTIALS: #@ data.values.staging_inception_creds
+        GCP_OIDC_TOKEN: ((concourse-gcp-wif:token))
+        GCP_SERVICE_ACCOUNT: #@ data.values.staging_backups_sa
         GOOGLE_BUCKET_NAME: #@ data.values.staging_bucket_name
         GH_APP_ID: #@ data.values.github_app_id
         GH_APP_PRIVATE_KEY: #@ data.values.github_app_private_key
@@ -152,7 +164,7 @@ resources:
 - name: pipeline-tasks
   type: git
   source:
-    paths: [ci/tasks/*, Makefile]
+    paths: [ci/tasks/*, shared/ci/tasks/gcp-wif-login.sh, Makefile]
     uri: #@ data.values.git_uri
     branch: #@ data.values.git_branch
     private_key: #@ data.values.github_private_key

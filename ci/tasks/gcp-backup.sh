@@ -2,14 +2,9 @@
 
 set -eu
 
-CI_ROOT=$(pwd)
 ORG_NAME="GaloyMoney"
 
-cat <<EOF > ${CI_ROOT}/gcloud-creds.json
-${GOOGLE_CREDENTIALS}
-EOF
-
-gcloud auth activate-service-account --key-file ${CI_ROOT}/gcloud-creds.json
+pipeline-tasks/shared/ci/tasks/gcp-wif-login.sh
 
 export GH_TOKEN="$(ghtoken generate -b "${GH_APP_PRIVATE_KEY}" -i "${GH_APP_ID}" | jq -r '.token')"
 
