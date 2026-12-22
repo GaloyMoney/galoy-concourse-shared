@@ -12,7 +12,7 @@ docker_registry: us.gcr.io/galoyorg
 gar_registry_user: ((gar-creds.username))
 gar_registry_password: ((gar-creds.password))
 container_image: galoy-dev
-staging_inception_creds: ((staging-gcp-creds.creds_json))
+staging_backups_sa: galoy-staging-backups@galoystaging.iam.gserviceaccount.com
 staging_bucket_name: galoystaging-backups
 
 git_org_uri: git@github.com:GaloyMoney
